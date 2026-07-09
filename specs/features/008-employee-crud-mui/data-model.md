@@ -11,7 +11,7 @@ Represents a workforce record displayed in the root-page Data Grid and edited vi
 | `id` | `string` (UUID) | Yes | Stable identifier |
 | `fullName` | `string` | Yes | Display name; searchable |
 | `email` | `string` (email) | Yes | Unique official email |
-| `department` | `string` | Yes | Organizational unit; filterable |
+| `department` | `'Engineering' \| 'Sales' \| 'HR'` | Yes | Organizational unit; filterable (closed enum, spec 013) |
 | `jobTitle` | `string` | Yes | Role/title |
 | `employmentStatus` | `'active' \| 'inactive' \| 'on_leave'` | Yes | Employment state |
 | `managerName` | `string` | Yes | Direct manager display name |
@@ -25,6 +25,7 @@ Represents a workforce record displayed in the root-page Data Grid and edited vi
 
 - `fullName`, `email`, `department`, `jobTitle`, `employmentStatus`, `managerName`, `startDate` MUST be present on create.
 - `email` MUST be valid format and unique across employees.
+- `department` MUST be one of the enum values (spec 013).
 - `employmentStatus` MUST be one of the enum values.
 - Updates MUST re-validate required fields; partial patches are not supported in v1 (full replace on edit).
 

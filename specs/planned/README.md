@@ -2,7 +2,7 @@ The `specs/planned` directory is a drafting area for specifications in early dev
 
 Once ready, move specs into:
 
-- `specs/architecture/` — cross-cutting foundation work (numbered 001–009)
+- `specs/architecture/` — cross-cutting foundation work (numbered 001–013)
 - `specs/features/` — product features (e.g. 008)
 - `specs/roadmap/` — deferred or future hardening work
 

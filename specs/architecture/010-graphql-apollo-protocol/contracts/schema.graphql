@@ -19,6 +19,13 @@ enum EmploymentStatus {
   on_leave
 }
 
+"""Closed department list (spec 013); values match existing seed/mock data casing."""
+enum Department {
+  Engineering
+  Sales
+  HR
+}
+
 type DbProbe {
   status: DbStatus!
   error: String
@@ -35,7 +42,7 @@ type Employee {
   id: ID!
   fullName: String!
   email: String!
-  department: String!
+  department: Department!
   jobTitle: String!
   employmentStatus: EmploymentStatus!
   managerName: String!
@@ -49,7 +56,7 @@ type Employee {
 input EmployeeInput {
   fullName: String!
   email: String!
-  department: String!
+  department: Department!
   jobTitle: String!
   employmentStatus: EmploymentStatus!
   managerName: String!
@@ -62,7 +69,7 @@ type Query {
   """Service and database readiness (replaces GET /health)."""
   health: Health!
   """Employee list for the root grid (replaces GET /employees/list)."""
-  employees(name: String, department: String): [Employee!]!
+  employees(name: String, department: Department): [Employee!]!
 }
 
 type Mutation {
